@@ -11,6 +11,14 @@ import {
   readPath
 } from './ModulationSystem.js';
 
+import {
+  Easing,
+  applyEasing,
+  KeyframeTrack,
+  Vec3Track,
+  CameraRig
+} from './Animation.js';
+
 const Modulation = {
   ModulationSystem,
   Modulator,
@@ -35,5 +43,10 @@ export {
   distance3D,
   lerp,
   normalizeToUnit,
-  readPath
+  readPath,
+  Easing,
+  applyEasing,
+  KeyframeTrack,
+  Vec3Track,
+  CameraRig
 };

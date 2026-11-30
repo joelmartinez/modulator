@@ -132,6 +132,60 @@ export declare class ModulationSystem {
   dispose(): void;
 }
 
+export type EasingName = 'linear' | 'easeIn' | 'easeOut' | 'easeInOut' | 'step';
+
+export declare const Easing: {
+  readonly Linear: 'linear';
+  readonly EaseIn: 'easeIn';
+  readonly EaseOut: 'easeOut';
+  readonly EaseInOut: 'easeInOut';
+  readonly Step: 'step';
+};
+
+export declare function applyEasing(easing: EasingName, u: number): number;
+
+export interface ScalarKeyframe {
+  time: number;
+  value: number;
+  easing?: EasingName;
+}
+
+export interface Vec3Keyframe {
+  time: number;
+  value: [number, number, number];
+  easing?: EasingName;
+}
+
+export declare class KeyframeTrack {
+  constructor(keyframes: ScalarKeyframe[]);
+  readonly keyframes: Required<ScalarKeyframe>[];
+  readonly duration: number;
+  evaluate(time: number): number;
+  getValue(time: number): number;
+}
+
+export declare class Vec3Track {
+  constructor(keyframes: Vec3Keyframe[]);
+  readonly keyframes: Required<Vec3Keyframe>[];
+  evaluate(time: number): [number, number, number];
+  getValue(time: number): [number, number, number];
+}
+
+export interface CameraPose {
+  position: [number, number, number];
+  yawDegrees: number;
+  pitchDegrees: number;
+  direction: [number, number, number];
+}
+
+export declare class CameraRig {
+  constructor(tracks: { position: Vec3Track; yaw: KeyframeTrack; pitch: KeyframeTrack });
+  readonly position: Vec3Track;
+  readonly yaw: KeyframeTrack;
+  readonly pitch: KeyframeTrack;
+  getPose(time: number): CameraPose;
+}
+
 export declare function clamp(value: number, min: number, max: number): number;
 export declare function lerp(start: number, end: number, amount: number): number;
 export declare function normalizeToUnit(value: number, inputRange?: [number, number]): number;
