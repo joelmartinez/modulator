@@ -1,6 +1,6 @@
 # CodeCube.Modulator
 
-A .NET 8 library for audio/signal modulation with support for oscillators and modulator chaining.
+A .NET 10 library for audio/signal modulation with support for oscillators and modulator chaining.
 
 ## Features
 
